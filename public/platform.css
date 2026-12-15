@@ -1,0 +1,17 @@
+body{background:#f4f7fc;color:#172744;font-size:15px}
+.navbar{background:#152b51}
+.navbar-brand{font-weight:700;text-align:center}
+.entry{display:grid;min-height:100vh;background:linear-gradient(130deg,#e6efff,#f6f9fd)}
+.card{border:1px solid #e1e6ef;border-radius:12px}
+.editor{max-width:680px}
+.event{color:inherit;transition:transform .16s}
+.event:hover{text-decoration:none;transform:translateY(-3px)}
+time,label,.sidebar a{font-weight:600}
+.chart{display:flex;overflow:auto;padding:30px 0}
+.group{text-align:center;flex:1 0 168px;max-width:260px;overflow-wrap:anywhere}
+.scale,.bars{height:280px;display:flex}
+.scale{flex-direction:column;justify-content:space-between;padding-right:10px;border-right:1px solid #aab6ca}
+.bars{align-items:flex-end;justify-content:center;gap:5px;border-bottom:1px solid #aab6ca;margin-bottom:12px;background:linear-gradient(transparent 49.8%,#dee6ef 50%,transparent 50.2%)}
+.bar{width:44px;border-radius:5px 5px 0 0}
+.bar b{position:relative;top:-23px}
+@media(max-width:767px){.navbar-brand{width:auto;padding:12px;font-size:14px}.navbar-organizer{padding:4px;font-size:12px}.navbar{justify-content:space-between}}
