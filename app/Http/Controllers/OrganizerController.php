@@ -144,6 +144,6 @@ class OrganizerController extends Controller
             return $record->id;
         });
 
-        return redirect('/events/'.($event ?? $id))->with('success',ucfirst($kind).' successfully '.($record ? 'updated' : 'created'));
+        return redirect('/events/'.($event ?? $id))->with('success', ucfirst($kind).' successfully '.($record ? 'updated' : 'created'));
     }
 }

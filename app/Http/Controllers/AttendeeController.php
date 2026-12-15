@@ -66,7 +66,7 @@ class AttendeeController extends Controller
     public function detail($organizer, $event)
     {
         $e = $this->lookup($organizer, $event);
-        $e->channels = Conference::items($e->id, 'channel')->get(['id', 'name'])->map(fn ($c) => (object) ['id' => $c->id, 'name' => $c->name]);
+        $e->channels = Conference::items($e->id, 'channel')->get();
         $rooms = Conference::items($e->id, 'room')->get()->groupBy('channel_id');
         $sessions = Conference::items($e->id, 'session')->get()->groupBy('room_id');
         foreach ($e->channels as $c) {
@@ -91,6 +91,9 @@ class AttendeeController extends Controller
             $id = $this->lookup($organizer, $event)->id;
             if (Conference::sales($id)->where('attendee_id', $user->id)->exists()) {
                 $this->fail('User already registered');
+            }
+            if (! filter_var($request->input('ticket_id'), FILTER_VALIDATE_INT)) {
+                $this->fail('Ticket is no longer available');
             }
             $ticket = Conference::items($id, 'ticket')->find($request->integer('ticket_id'));
             if (! $ticket || ! Conference::ticket($ticket)->available) {
@@ -134,7 +137,7 @@ class AttendeeController extends Controller
             }
         }
         $data = $request->validate(['rating' => 'required|integer|between:1,5'] + ($session === null ? ['comment' => 'nullable|string|max:5000'] : []));
-        DB::table($kind.'_ratings')->updateOrInsert(['attendee_id' => $user->id, $kind.'_id' => $session ?? $e->id],$data + ['rated_at' => now()]);
+        DB::table($kind.'_ratings')->updateOrInsert(['attendee_id' => $user->id, $kind.'_id' => $session ?? $e->id], $data + ['rated_at' => now()]);
 
         return ['message' => 'Rating saved'];
     }

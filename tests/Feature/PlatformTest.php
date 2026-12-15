@@ -41,6 +41,10 @@ test('attendee workflow', function () {
     $this->postJson("$url/registration?token=$token", ['ticket_id' => $ticket])->assertOk();
     $this->postJson("$url/registration?token=$token", ['ticket_id' => $ticket])->assertUnauthorized();
     $this->getJson($url)->assertJsonPath('tickets.0.available', false);
+    DB::table('events')->where('id', $id)->update(['date' => '2020-01-01']);
+    $this->postJson("$url/rating?token=$token", ['rating' => 6])->assertUnprocessable();
+    $this->postJson("$url/rating?token=$token", ['rating' => 5, 'comment' => 'Great'])->assertOk();
+    $this->assertDatabaseHas('event_ratings', ['event_id' => $id, 'rating' => 5]);
     $this->postJson("$api/logout?token=$token")->assertOk();
     $this->getJson("$api/registrations?token=$token")->assertUnauthorized();
 });
